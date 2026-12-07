@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dmitriy Semak — монтажёр</title>
+<meta name="description" content="Dmitriy Semak — монтажёр видео. Длинные ролики для YouTube и короткие вертикальные форматы.">
+<meta property="og:title" content="Dmitriy Semak — монтажёр">
+<meta property="og:description" content="Работы: длинные видео и короткие форматы.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f12;
+    --surface: #17191e;
+    --text: #f2f1ee;
+    --muted: #9a9ca3;
+    --accent: #ff5a36;
+    --radius: 14px;
+    --font-display: "Unbounded", "Onest", system-ui, sans-serif;
+    --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- Заставка ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 8vw;
+    transition: opacity .6s ease, visibility .6s;
+  }
+  #intro.done { opacity: 0; visibility: hidden; }
+  #intro p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(26px, 6vw, 64px);
+    line-height: 1.2;
+    opacity: 0;
+    animation: line 0.7s ease forwards;
+  }
+  #intro p:nth-child(1) { animation-delay: .2s; }
+  #intro p:nth-child(2) { animation-delay: 1.1s; color: var(--muted); }
+  #intro p:nth-child(3) { animation-delay: 2s; color: var(--accent); }
+  @keyframes line { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  #skip {
+    position: absolute; right: 6vw; bottom: calc(6vh + env(safe-area-inset-bottom, 0px));
+    background: none; border: 1px solid #3a3d45; color: var(--text);
+    font: inherit; font-size: 15px;
+    padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  }
+  #skip:hover { border-color: var(--text); }
+
+  /* ---------- Первый экран ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 6vw calc(8vh + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+    background: #000;
+  }
+  .hero video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14,15,18,.92) 0%, rgba(14,15,18,.35) 55%, rgba(14,15,18,.25) 100%);
+  }
+  .hero > *:not(video) { position: relative; z-index: 1; }
+  .hero nav {
+    position: absolute; top: calc(28px + env(safe-area-inset-top, 0px)); left: 6vw; right: 6vw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; z-index: 2;
+  }
+  .hero nav a { text-decoration: none; margin-left: 22px; opacity: .85; }
+  .hero nav a:first-child { margin-left: 0; }
+  .hero nav a:hover { opacity: 1; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 9vw, 112px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+  .hero .role {
+    margin-top: 22px;
+    font-size: clamp(18px, 2.2vw, 24px);
+    max-width: 34ch;
+    color: #d8d7d3;
+  }
+
+  /* ---------- Секции ---------- */
+  section { padding: clamp(64px, 11vw, 140px) 6vw 0; max-width: 1280px; margin: 0 auto; }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(26px, 4vw, 44px);
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .lead { color: var(--muted); max-width: 52ch; margin-bottom: 36px; }
+
+  .carousel { position: relative; max-width: 1100px; }
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 52px; height: 52px; border-radius: 50%; border: 0;
+    background: rgba(14,15,18,.72); color: var(--text);
+    display: grid; place-items: center; cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .arrow.prev { left: 14px; }
+  .arrow.next { right: 14px; }
+  .arrow svg { width: 22px; height: 22px; }
+  .arrow:focus-visible { background: var(--accent); color: #140a07; }
+  @media (hover: hover) { .arrow:hover { background: var(--accent); color: #140a07; } }
+  .grid-short { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); max-width: 1100px; }
+  @media (max-width: 800px) {
+    .arrow { width: 44px; height: 44px; }
+    .arrow.prev { left: 8px; }
+    .arrow.next { right: 8px; }
+    .grid-short { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .grid-short { grid-template-columns: 1fr; max-width: 320px; }
+  }
+
+  /* Видео: превью, плеер подгружается по клику */
+  .video {
+    position: relative; display: block; width: 100%;
+    border: 0; padding: 0; cursor: pointer;
+    background: var(--surface) center / cover no-repeat;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .video.wide { aspect-ratio: 16 / 9; }
+  .video.tall { aspect-ratio: 9 / 16; }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .video:hover img { transform: scale(1.03); }
+  .video .play {
+    position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
+    transform: translate(-50%, -50%);
+    background: rgba(14,15,18,.72); border-radius: 50%;
+    display: grid; place-items: center;
+    transition: background .2s ease;
+  }
+  .video:hover .play { background: var(--accent); }
+  .video .play::before {
+    content: ""; margin-left: 4px;
+    border-style: solid; border-width: 10px 0 10px 17px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ---------- Контакты ---------- */
+  .contact { padding-bottom: clamp(64px, 11vw, 140px); }
+  .btn {
+    display: inline-block; text-decoration: none;
+    background: var(--accent); color: #140a07;
+    font-weight: 600;
+    padding: 16px 30px; border-radius: 999px;
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid #3a3d45; transition: border-color .2s ease, transform .15s ease; }
+  .btn.ghost:hover { border-color: var(--text); }
+  footer {
+    border-top: 1px solid #23252b;
+    padding: 26px 6vw calc(26px + env(safe-area-inset-bottom, 0px));
+    color: var(--muted); font-size: 14px;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #intro p { animation: none; opacity: 1; }
+    .video img, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Заставка">
+  <p>Привет, я Дмитрий</p>
+  <p>Я монтирую видео</p>
+  <p>Вот что у меня получается</p>
+  <button id="skip" type="button">Пропустить</button>
+</div>
+
+<header class="hero">
+  <!-- Фоновое видео: файл лежит в репозитории рядом с index.html -->
+  <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+  <nav aria-label="Навигация">
+    <span>Dmitriy Semak</span>
+    <span>
+      <a href="#long">Длинные видео</a>
+      <a href="#short">Короткие</a>
+      <a href="#contact">Связаться</a>
+    </span>
+  </nav>
+  <h1>Dmitriy Semak</h1>
+  <p class="role">Монтажёр видео. Длинные ролики для YouTube и короткие вертикальные форматы.</p>
+</header>
+
+<main>
+  <section id="long">
+    <h2>Длинные видео</h2>
+    <p class="lead">Горизонтальные ролики. Листайте стрелками, а чтобы запустить видео, нажмите на превью.</p>
+    <div class="carousel" id="long-carousel">
+      <div id="long-stage"></div>
+      <button class="arrow prev" type="button" aria-label="Предыдущее видео">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="arrow next" type="button" aria-label="Следующее видео">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="short">
+    <h2>Короткие видео</h2>
+    <p class="lead">Вертикальный формат для Shorts, Reels и TikTok.</p>
+    <div class="grid-short" id="short-list"></div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Давайте обсудим ваш проект</h2>
+    <p class="lead">Напишите, что нужно смонтировать, в Telegram или на почту.</p>
+    <div class="contact-links">
+      <a class="btn" href="https://t.me/jackdosan" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn ghost" href="mailto:semakdmitriyal@gmail.com">Почта</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Dmitriy Semak</footer>
+
+<script>
+  /* ================================================
+     ДОБАВИТЬ НОВОЕ ВИДЕО: вставьте строку в нужный список.
+     id — это часть ссылки после v=  (youtube.com/watch?v=ЭТОТ_КОД)
+     start — секунда, с которой начать (необязательно)
+     ================================================ */
+  var LONG = [
+    { id: "8LSaSNHHNGE" },
+    { id: "VVApE9rYsaA", start: 3 }
+  ];
+  var SHORT = [
+    { id: "ABh4q9RbEIw" },
+    { id: "hoIgyDLXPco" },
+    { id: "KNTrmhvRvEQ" }
+  ];
+
+  function makeVideo(item, kind) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "video " + (kind === "long" ? "wide" : "tall");
+    b.setAttribute("aria-label", "Смотреть видео");
+    var img = document.createElement("img");
+    img.onerror = function () {
+      if (img.dataset.fb) return;
+      img.dataset.fb = "1";
+      img.src = "https://img.youtube.com/vi/" + item.id + "/hqdefault.jpg";
+    };
+    img.src = "https://i.ytimg.com/vi/" + item.id + "/hqdefault.jpg";
+    img.alt = "";
+    img.loading = "lazy";
+    var play = document.createElement("span");
+    play.className = "play";
+    b.appendChild(img);
+    b.appendChild(play);
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      var q = "?autoplay=1&rel=0&playsinline=1" + (item.start ? "&start=" + item.start : "");
+      f.src = "https://www.youtube-nocookie.com/embed/" + item.id + q;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = "Видео";
+      b.innerHTML = "";
+      b.appendChild(f);
+      b.style.cursor = "default";
+    }, { once: true });
+    return b;
+  }
+
+  function render(list, targetId, kind) {
+    var box = document.getElementById(targetId);
+    list.forEach(function (item) { box.appendChild(makeVideo(item, kind)); });
+  }
+  (function () {
+    var box = document.getElementById("long-carousel");
+    var stage = document.getElementById("long-stage");
+    var i = 0;
+    function show(n) {
+      i = (n + LONG.length) % LONG.length;
+      stage.innerHTML = "";
+      stage.appendChild(makeVideo(LONG[i], "long"));
+    }
+    var prev = box.querySelector(".prev");
+    var next = box.querySelector(".next");
+    if (LONG.length < 2) { prev.hidden = true; next.hidden = true; }
+    prev.addEventListener("click", function () { show(i - 1); });
+    next.addEventListener("click", function () { show(i + 1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
+    });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 60) show(dx < 0 ? i + 1 : i - 1);
+    });
+    show(0);
+  })();
+  render(SHORT, "short-list", "short");
+
+  /* Заставка: показывается один раз за сессию */
+  (function () {
+    var intro = document.getElementById("intro");
+    var seen = false;
+    try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+    function close() {
+      intro.classList.add("done");
+      document.body.style.overflow = "";
+      try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+    }
+    if (seen) { intro.style.display = "none"; return; }
+    document.body.style.overflow = "hidden";
+    document.getElementById("skip").addEventListener("click", close);
+    setTimeout(close, 4200);
+  })();
+</script>
+</body>
+</html>
